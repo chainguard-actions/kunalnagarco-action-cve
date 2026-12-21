@@ -1,23 +1,174 @@
-# kunalnagarco/action-cve
+![marketing](https://user-images.githubusercontent.com/2741371/146811728-d2d9302b-f7f9-4296-82e3-e9812e562af9.png)
 
-Send GitHub vulnerability alerts to multiple platforms.
+# @kunalnagarco/action-cve
 
-Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at [https://github.com/kunalnagarco/action-cve](https://github.com/kunalnagarco/action-cve).
+[![Continuous Integration](https://github.com/kunalnagarco/action-cve/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kunalnagarco/action-cve/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/kunalnagarco/action-cve)](https://github.com/kunalnagarco/action-cve/releases)
+[![License: MIT](https://img.shields.io/github/license/kunalnagarco/action-cve)](LICENSE)
 
-## Versions
+A [GitHub Action](https://github.com/features/actions) that sends a repository's or organization's open Dependabot alerts to Slack, Microsoft Teams, PagerDuty, Zenduty or email.
 
-| Version | Tag | Upstream commit | Hardening report |
-|---------|-----|-----------------|------------------|
-| v1.15.0 | [`v1.15.0`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.15.0) | [`8dd6d7c`](https://github.com/kunalnagarco/action-cve/commit/8dd6d7c4ab206bcd23a38d22c0811a12d39e1c18) | — |
-| v1.17.0 | [`v1.17.0`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.0) | [`81a6113`](https://github.com/kunalnagarco/action-cve/commit/81a6113aec959164f2c49c46c7e69e179ec94290) | — |
-| v1.17.1 | [`v1.17.1`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.1) | [`951daa5`](https://github.com/kunalnagarco/action-cve/commit/951daa5312fad22cd6e80a48440b5899704a82b9) | — |
-| v1.17.3 | [`v1.17.3`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.3) | [`97cf213`](https://github.com/kunalnagarco/action-cve/commit/97cf2131ab6fc1c9892b431608fa3c686805a157) | — |
-| v1.17.4 | [`v1.17.4`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.4) | [`26f8273`](https://github.com/kunalnagarco/action-cve/commit/26f8273bec78424aa6e2b9190fe84ecadfe331c0) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v1.17.4/HARDENING.md) |
-| v1.17.5 | [`v1.17.5`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.5) | [`3efd813`](https://github.com/kunalnagarco/action-cve/commit/3efd8136c5417629168f6282d51a8295d2e0e54e) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v1.17.5/HARDENING.md) |
-| v1.17.6 | [`v1.17.6`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v1.17.6) | [`0445d33`](https://github.com/kunalnagarco/action-cve/commit/0445d337cea5799408481eff87ca308c4cfa6aab) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v1.17.6/HARDENING.md) |
-| v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.0) | [`392e5f6`](https://github.com/kunalnagarco/action-cve/commit/392e5f64e3594fb1195cf1839e66e87fc9ad1129) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.0/HARDENING.md) |
-| v2.0.1 | [`v2.0.1`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.1) | [`6a2a63e`](https://github.com/kunalnagarco/action-cve/commit/6a2a63ed094c0b54bd37e52cb06091a73e21c151) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.1/HARDENING.md) |
-| v2.0.2 | [`v2.0.2`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.2) | [`60350d4`](https://github.com/kunalnagarco/action-cve/commit/60350d4d0b6b8099f5a1bc033bb9310113b98ee9) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.2/HARDENING.md) |
+## Quick start
+
+1. [Enable Dependabot alerts](https://docs.github.com/en/code-security/dependabot/dependabot-alerts/configuring-dependabot-alerts) for the repository.
+2. Create a token that can read them (see [Authentication](#authentication)) and save it as a repository secret.
+3. Add a workflow, for example `.github/workflows/cve.yml`:
+
+```yaml
+name: Check for vulnerabilities
+
+on:
+  schedule:
+    - cron: '0 9 * * 1-5' # 09:00 UTC, Monday to Friday
+  workflow_dispatch: # lets you run it by hand to test
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: kunalnagarco/action-cve@v2.0.3
+        with:
+          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
+          severity: high,critical
+```
+
+Pin a full version from the [releases page](https://github.com/kunalnagarco/action-cve/releases). There is no moving `v2` tag. Self-hosted runners must be v2.328.0 or later, because the action uses Node 24.
+
+Every run sends all matching open alerts again. The action does not remember what it sent before, so choose a schedule you are happy to be reminded on.
+
+## Authentication
+
+| Token | Access it needs | Works for |
+| --- | --- | --- |
+| Fine-grained personal access token | **Dependabot alerts: read** | Repository, organization |
+| Classic personal access token | `security_events` | Repository, organization, enterprise |
+| GitHub App installation token | **Dependabot alerts: read** | Repository, organization |
+| Built-in `GITHUB_TOKEN` | `vulnerability-alerts: read` in the job's `permissions` | The repository running the workflow |
+
+For organization alerts, a personal access token must belong to an organization owner or security manager. Enterprise alerts cover only the organizations where that person has one of those roles.
+
+To use the built-in token, with no secret to create or rotate:
+
+```yaml
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    permissions:
+      vulnerability-alerts: read
+    steps:
+      - uses: kunalnagarco/action-cve@v2.0.3
+        with:
+          token: ${{ github.token }}
+          slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
+```
+
+In an organization, a GitHub App avoids depending on one person's account:
+
+```yaml
+steps:
+  - uses: actions/create-github-app-token@v3
+    id: app-token
+    with:
+      client-id: ${{ vars.APP_CLIENT_ID }}
+      private-key: ${{ secrets.APP_PRIVATE_KEY }}
+      owner: ${{ github.repository_owner }}
+  - uses: kunalnagarco/action-cve@v2.0.3
+    with:
+      token: ${{ steps.app-token.outputs.token }}
+      org: ${{ github.repository_owner }}
+      slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
+```
+
+## Destinations
+
+Configure one or more. Keep webhook URLs, keys and passwords in [secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions).
+
+| Destination | Set these inputs | Guide |
+| --- | --- | --- |
+| Slack | `slack_webhook` | [Slack](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-Slack) |
+| Microsoft Teams | `microsoft_teams_webhook` | [Teams](https://github.com/kunalnagarco/action-cve/wiki/Send-to-Microsoft-Teams) |
+| PagerDuty | `pager_duty_integration_key` | [PagerDuty](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-PagerDuty) |
+| Zenduty | `zenduty_integration_key` | [Zenduty](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-Zenduty) |
+| Email | `email_from`, `email_list`, and either the SES or the SMTP inputs | [Email](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-email) |
+
+## Inputs
+
+### Source and filters
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `token` | | **Required.** Token used to read alerts. |
+| `org` | | Read alerts for this whole organization instead of the current repository. Takes priority over `enterprise`. |
+| `enterprise` | | Read alerts for this whole enterprise, given by its slug. Ignored if `org` is set. |
+| `count` | `20` | Maximum number of alerts to send, 1 or more. Packages in `ignore` do not count towards it. |
+| `severity` | all | Comma-separated: `low`, `medium`, `high`, `critical`. |
+| `ecosystem` | all | Comma-separated, for example `npm,pip`. |
+| `ignore` | | Comma-separated package names to leave out, for example `lodash,axios`. Names must match exactly. |
+
+### Slack, Teams, PagerDuty and Zenduty
+
+| Input | Description |
+| --- | --- |
+| `slack_webhook` | Slack incoming webhook URL. |
+| `microsoft_teams_webhook` | Webhook URL from a Teams workflow. |
+| `pager_duty_integration_key` | Events API v2 integration key, also called a routing key. |
+| `zenduty_integration_key` | Key from a Zenduty integration. |
+| `zenduty_api_key` | Deprecated. Use `zenduty_integration_key`, which wins if both are set. |
+| `zenduty_service_id` | Deprecated. Required with `zenduty_api_key`. |
+| `zenduty_escalation_policy_id` | Deprecated. Required with `zenduty_api_key`. |
+
+### Email
+
+Nothing is sent unless both `email_from` and `email_list` are set. If the SES and SMTP inputs are both complete, SES is used.
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `email_from` | | Sender address. |
+| `email_list` | | Comma-separated recipients, sent as BCC. |
+| `email_subject` | `GitHub Action - @kunalnagarco/action-cve` | Subject line. |
+| `email_transport_ses_region` | | AWS region, for example `us-east-1`. |
+| `email_transport_ses_access_key_id` | | AWS access key ID. |
+| `email_transport_ses_secret_access_key` | | AWS secret access key. |
+| `email_transport_smtp_host` | `smtp.gmail.com` | SMTP server. |
+| `email_transport_smtp_port` | `587` | `465` connects with TLS from the start. Other ports start unencrypted and upgrade with STARTTLS if the server offers it. |
+| `email_transport_smtp_user` | | SMTP username. |
+| `email_transport_smtp_password` | | SMTP password. |
+
+## Known limitations
+
+These apply to v2.0.3.
+
+- **PagerDuty can reject very long lists.** It limits an event to 512 KB, which is roughly 900 alerts. Keep `count` at 800 or below if you use it.
+- **Organization and enterprise messages name one repository in the heading.** The total covers every repository, and each alert lists its own.
+
+Slack and Teams limit the size of a message, so longer lists arrive as several messages headed "part 1 of 3" and so on.
+
+If one destination fails, the others still get their alerts. The run is marked as failed, and the error names the destination.
+
+## Troubleshooting
+
+**The run passed but nothing arrived.** The action logs nothing when it has nothing to send. Check that:
+
+- the repository has *open* Dependabot alerts matching your filters
+- `ignore` does not list every package that has alerts
+- at least one destination is fully configured, including both `email_from` and `email_list` for email
+
+**`Not Found` or `Resource not accessible`.** The token cannot read Dependabot alerts. See [Authentication](#authentication).
+
+**`Invalid Slack Webhook URL`.** The URL must be an incoming webhook starting with `https://hooks.slack.com/services/`. If yours does and is still refused, please [open an issue](https://github.com/kunalnagarco/action-cve/issues) giving the length of each part, not the URL itself.
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
+
+## Attributions
+
+- Bug icon: Made by Freepik from [https://www.flaticon.com/](https://www.flaticon.com/)
 
 ## Privacy
 

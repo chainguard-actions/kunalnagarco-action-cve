@@ -1,6 +1,16 @@
 {
   "owner": "kunalnagarco",
   "repo": "action-cve",
-  "version": "",
-  "url": "https://github.com/kunalnagarco/action-cve"
+  "version": "v2.0.3",
+  "commit_sha": "279e0600d3d5f10a1e9e853a2da3a2cb30b9fcba",
+  "url": "https://github.com/kunalnagarco/action-cve",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2",
+  "dist_artifact": {
+    "gcs_uri": "gs://patch-actions-node-artifacts/dist-artifacts/kunalnagarco/action-cve/v2.0.3/sha256-ce411a5cfbe6ff1db993f1083214c901393b4c4486cef7dbfc15eacaddeb5279.tar.gz",
+    "sha256": "ce411a5cfbe6ff1db993f1083214c901393b4c4486cef7dbfc15eacaddeb5279",
+    "size_bytes": 2717736
+  }
 }
