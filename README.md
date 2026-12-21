@@ -18,6 +18,7 @@ Hardened by [Chainguard](https://www.chainguard.dev) from the upstream action at
 | v2.0.0 | [`v2.0.0`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.0) | [`392e5f6`](https://github.com/kunalnagarco/action-cve/commit/392e5f64e3594fb1195cf1839e66e87fc9ad1129) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.0/HARDENING.md) |
 | v2.0.1 | [`v2.0.1`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.1) | [`6a2a63e`](https://github.com/kunalnagarco/action-cve/commit/6a2a63ed094c0b54bd37e52cb06091a73e21c151) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.1/HARDENING.md) |
 | v2.0.2 | [`v2.0.2`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.2) | [`60350d4`](https://github.com/kunalnagarco/action-cve/commit/60350d4d0b6b8099f5a1bc033bb9310113b98ee9) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.2/HARDENING.md) |
+| v2.0.3 | [`v2.0.3`](https://github.com/chainguard-actions/kunalnagarco-action-cve/tree/v2.0.3) | [`279e060`](https://github.com/kunalnagarco/action-cve/commit/279e0600d3d5f10a1e9e853a2da3a2cb30b9fcba) | [`HARDENING.md`](https://github.com/chainguard-actions/kunalnagarco-action-cve/blob/v2.0.3/HARDENING.md) |
 
 ## Privacy
 
